@@ -9,7 +9,6 @@ document-type: "blog"
 draft: false
 execute:
   echo: true
-  eval: false
   warning: false
   message: false
 cluster: penguins-arc
@@ -27,17 +26,17 @@ open license.*
 
 ::: {.callout-note}
 **Palmer Penguins Series:** This is part 3 of 5:
-[Part 1](/posts/08-palmerpenguinspart1/) |
-[Part 2](/posts/09-palmerpenguinspart2/) |
-[Part 3](/posts/10-palmerpenguinspart3/) |
-[Part 4](/posts/11-palmerpenguinspart4/) |
-[Part 5](/posts/12-palmerpenguinspart5/)
+[Part 1](/posts/pp-eda/) |
+[Part 2](/posts/pp-multiple-regression/) |
+[Part 3](/posts/pp-cross-validation/) |
+[Part 4](/posts/pp-diagnostics/) |
+[Part 5](/posts/pp-random-forest/)
 :::
 
 # Introduction
 
 Do the regression models developed in Parts 1 and 2
-hold up on new data? In Part 2, an R-squared of 0.863
+hold up on new data? In Part 2, an R-squared of 0.849
 was achieved by incorporating species information, but
 that number was computed on the same data used to fit
 the model. Training-set performance can be misleading,
@@ -395,10 +394,13 @@ kable(
 )
 ```
 
-The random forest identifies flipper length and sex
-as the most important predictors, which aligns with
-the biological intuition from our earlier linear
-modeling.
+The random forest identifies flipper length and the
+Gentoo species indicator as the two most important
+predictors, well ahead of the bill measurements, with
+sex a distant fifth. That ordering aligns with the
+biological intuition from our earlier linear
+modeling, where species identity supplied nearly all
+of the gain over flipper length alone.
 
 # Model Performance Summary
 
@@ -654,17 +656,13 @@ auditable coefficients.
 **Series posts:**
 
 - [Part 1: EDA and Simple
-  Regression](../08-palmerpenguinspart1/
-  palmerpenguinspart1/)
+  Regression](../pp-eda/)
 - [Part 2: Multiple Regression and Species
-  Effects](../09-palmerpenguinspart2/
-  palmerpenguinspart2/)
+  Effects](../pp-multiple-regression/)
 - [Part 4: Model Diagnostics and
-  Interpretation](../11-palmerpenguinspart4/
-  palmerpenguinspart4/)
+  Interpretation](../pp-diagnostics/)
 - [Part 5: Random Forest vs Linear
-  Models](../12-palmerpenguinspart5/
-  palmerpenguinspart5/)
+  Models](../pp-random-forest/)
 
 **Key resources:**
 
